@@ -1,5 +1,5 @@
 # Multi-stage build for efficient container size
-FROM node:26-alpine AS builder
+FROM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS builder
 
 # Build arguments
 ARG VERSION="unknown"
@@ -29,7 +29,7 @@ RUN npm prune --omit=dev
 RUN rm -f .npmrc
 
 # Production stage
-FROM node:26-alpine AS production
+FROM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS production
 
 # Pull patched busybox (1.38.0-r13+) for CVE-2026-124747, CVE-2026-38753,
 # CVE-2026-38755 and CVE-2025-60876; the node:26-alpine base still ships 1.38.0-r9
